@@ -242,3 +242,8 @@
   .intro-wipe{display:none}
   .welcome-active .welcome-gate{animation:intro-fade .4s .7s reverse both}
 }
+
+/* Sfocatura dietro al menu durante lo scroll: strato separato, perché il menu usa mix-blend-mode */
+.header-blur{position:fixed;z-index:19;top:0;left:0;right:0;height:calc(6.6rem + env(safe-area-inset-top));pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent);background:#070707bf;opacity:0;transition:opacity .35s,background .25s}
+.header-blur.light{background:#f4f1e9d1}
+.header-blur.on{opacity:1}

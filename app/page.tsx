@@ -14,12 +14,12 @@ const competencies = ['Gestione social', 'Branding', 'Shooting', 'Video', 'Adver
 
 const projectImages = [
   { src: '/projects/project-spa-suite.webp', alt: 'Fotocamera su treppiede durante uno shooting in una suite spa con vasca in legno' },
-  { src: '/projects/project-evento-gimbal.webp', alt: 'Ripresa video con gimbal durante un evento serale all\'aperto' },
-  { src: '/projects/project-spa-piscina.webp', alt: 'Fotocamera su treppiede davanti alla piscina idromassaggio di una spa' },
   { src: '/projects/project-02.webp', alt: 'Backstage di uno shooting in studio con il team Flabber' },
   { src: '/projects/project-03.webp', alt: 'Team Flabber al lavoro su un set fotografico' },
+  { src: '/projects/project-evento-gimbal.webp', alt: 'Ripresa video con gimbal durante un evento serale all\'aperto' },
   { src: '/projects/project-04.webp', alt: 'Studio fotografico allestito per una produzione automotive' },
   { src: '/projects/project-05.webp', alt: 'Produzione video durante il detailing di una Ferrari' },
+  { src: '/projects/project-spa-piscina.webp', alt: 'Fotocamera su treppiede davanti alla piscina idromassaggio di una spa' },
   { src: '/projects/project-06.webp', alt: 'Set creativo con macchina da cucire, luci e fumo scenico' },
   { src: '/projects/project-07.webp', alt: 'Ripresa video di una lavorazione industriale' },
 ];
@@ -135,6 +135,8 @@ export default function Home() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const progress = document.querySelector<HTMLElement>('.progress');
     const hero = document.querySelector<HTMLElement>('.hero');
+    const headerBlur = document.querySelector<HTMLElement>('.header-blur');
+    const lightSections = Array.from(document.querySelectorAll<HTMLElement>('.teaser, .process, .work'));
     const band = document.querySelector<HTMLElement>('.kinetic-band');
     let lastY = scrollY;
     let skew = 0;
@@ -147,6 +149,11 @@ export default function Home() {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       if (progress) progress.style.transform = `scaleX(${max ? scrollY / max : 0})`;
+      headerBlur?.classList.toggle('on', scrollY > 40);
+      headerBlur?.classList.toggle('light', lightSections.some((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= 45 && rect.bottom > 45;
+      }));
       if (reduced) return;
       if (hero) hero.style.setProperty('--hp', Math.min(scrollY / innerHeight, 1).toFixed(3));
       const velocity = scrollY - lastY;
@@ -362,6 +369,7 @@ export default function Home() {
       <a className="floating-home-logo" href="#top" aria-label="Torna all'inizio della pagina">
         <img src="/branding/flabber-symbol.png" alt="" />
       </a>
+      <div className="header-blur" aria-hidden="true" />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Flabber Studio - torna all'inizio"><span className="brand-lockup"><img src="/branding/flabber-lockup.png" alt="Flabber Studio" /></span></a>
         <nav aria-label="Navigazione principale"><a href="#top">Home</a><a href="#servizi">Servizi</a><a href="#progetti">Progetti</a><a href="#contatti">Contatti</a></nav>
