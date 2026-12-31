@@ -13,14 +13,15 @@ const services = [
 const competencies = ['Gestione social', 'Branding', 'Shooting', 'Video', 'Advertising', 'Siti web', 'Consulenze', 'Progetti speciali'];
 
 const projectImages = [
-  { src: '/projects/project-01.webp', alt: 'Ripresa con smartphone e microfoni in una location outdoor' },
+  { src: '/projects/project-spa-suite.webp', alt: 'Fotocamera su treppiede durante uno shooting in una suite spa con vasca in legno' },
+  { src: '/projects/project-evento-gimbal.webp', alt: 'Ripresa video con gimbal durante un evento serale all\'aperto' },
+  { src: '/projects/project-spa-piscina.webp', alt: 'Fotocamera su treppiede davanti alla piscina idromassaggio di una spa' },
   { src: '/projects/project-02.webp', alt: 'Backstage di uno shooting in studio con il team Flabber' },
   { src: '/projects/project-03.webp', alt: 'Team Flabber al lavoro su un set fotografico' },
   { src: '/projects/project-04.webp', alt: 'Studio fotografico allestito per una produzione automotive' },
   { src: '/projects/project-05.webp', alt: 'Produzione video durante il detailing di una Ferrari' },
   { src: '/projects/project-06.webp', alt: 'Set creativo con macchina da cucire, luci e fumo scenico' },
   { src: '/projects/project-07.webp', alt: 'Ripresa video di una lavorazione industriale' },
-  { src: '/projects/project-08.webp', alt: 'Shooting fotografico lifestyle in studio' },
 ];
 
 const kineticWords = ['Made to move', 'Branding', 'Shooting', 'Video', 'Social', 'Advertising', 'Siti web', 'Strategia'];
